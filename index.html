@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crucigrama de Estadística y Probabilidad</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Background Statistical Decorative SVG Graphics -->
+        <div class="bg-decorations" aria-hidden="true">
+            <svg class="gauss-curve" viewBox="0 0 1000 300" preserveAspectRatio="none">
+                <path d="M0,280 Q250,280 350,220 T500,20 T650,220 Q750,280 1000,280" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6,6"/>
+            </svg>
+            <div class="scatter-dots"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-container">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round"/>
+                            <path d="M4 20h16" stroke-linecap="round"/>
+                            <circle cx="12" cy="4" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Crucigrama Estadístico</h1>
+                        <p class="subtitle">Conceptos Clave de Estadística Descriptiva e Inferencial</p>
+                    </div>
+                </div>
+
+                <!-- Stats Dashboard -->
+                <div class="stats-dashboard">
+                    <div class="stat-card">
+                        <span class="stat-label">Tiempo</span>
+                        <span class="stat-value" id="timer-display">00:00</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Progreso</span>
+                        <div class="progress-box">
+                            <span class="stat-value" id="progress-text">0%</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Puntuación</span>
+                        <span class="stat-value" id="score-display">0 pts</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls Toolbar -->
+        <nav class="toolbar" aria-label="Controles del crucigrama">
+            <div class="toolbar-group">
+                <button id="btn-check" class="btn btn-primary" title="Verificar las respuestas introducidas">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Verificar
+                </button>
+                <button id="btn-hint-letter" class="btn btn-secondary" title="Revelar la letra de la celda seleccionada">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                    Pista: Letra
+                </button>
+                <button id="btn-hint-word" class="btn btn-secondary" title="Revelar la palabra seleccionada completa">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M12 2a10 10 0 0 1 10 10M12 2a10 10 0 0 0-10 10"/></svg>
+                    Pista: Palabra
+                </button>
+                <button id="btn-reset" class="btn btn-outline-danger" title="Limpiar todas las casillas">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Reiniciar
+                </button>
+            </div>
+
+            <div class="toolbar-group">
+                <button id="btn-sound" class="btn btn-icon" title="Activar/Desactivar sonido" aria-label="Sonido">
+                    <svg class="sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <svg class="sound-off hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <button id="btn-theme" class="btn btn-icon" title="Cambiar tema claro/oscuro" aria-label="Tema">
+                    <svg class="theme-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="theme-moon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button id="btn-print" class="btn btn-outline" title="Imprimir crucigrama para resolver en papel">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Imprimir
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Layout Grid -->
+        <main class="main-content">
+            <!-- Active Clue Banner -->
+            <div id="active-clue-banner" class="active-clue-banner">
+                <span class="clue-tag" id="active-clue-tag">Selecciona una casilla</span>
+                <span class="clue-text" id="active-clue-text">Haz clic en una casilla del crucigrama o en una definición para comenzar.</span>
+            </div>
+
+            <div class="game-container">
+                <!-- Crossword Grid View -->
+                <section class="grid-section" aria-label="Tablero de crucigrama">
+                    <div class="grid-wrapper">
+                        <div id="crossword-grid" class="crossword-grid">
+                            <!-- Cells dynamically rendered by script.js -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Clues List View -->
+                <section class="clues-section" aria-label="Lista de definiciones">
+                    <div class="clues-column">
+                        <div class="clues-header horizontal-header">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <h2>Horizontales</h2>
+                        </div>
+                        <ol id="clues-across" class="clues-list">
+                            <!-- Rendered by script.js -->
+                        </ol>
+                    </div>
+
+                    <div class="clues-column">
+                        <div class="clues-header vertical-header">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                            <h2>Verticales</h2>
+                        </div>
+                        <ol id="clues-down" class="clues-list">
+                            <!-- Rendered by script.js -->
+                        </ol>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bibliography Accordion / Section -->
+            <section class="bibliography-section">
+                <details class="biblio-details">
+                    <summary class="biblio-summary">
+                        <div class="biblio-title">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <span>Referencias Bibliográficas y Fuentes Consultadas</span>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="biblio-content">
+                        <ul class="biblio-list">
+                            <li><strong>Spiegel, M. R., & Stephens, L. J. (2009).</strong> <em>Estadística</em> (4.ª ed.). McGraw-Hill.</li>
+                            <li><strong>Triola, M. F. (2018).</strong> <em>Estadística</em> (12.ª ed.). Pearson Educación.</li>
+                            <li><strong>Walpole, R. E., Myers, R. H., Myers, S. L., & Ye, K. (2012).</strong> <em>Probabilidad y estadística para ingeniería y ciencias</em> (9.ª ed.). Pearson Educación.</li>
+                            <li><strong>Anderson, D. R., Sweeney, D. J., & Williams, T. A. (2014).</strong> <em>Estadística para negocios y economía</em> (12.ª ed.). Cengage Learning.</li>
+                            <li><strong>Berenson, D. M., Levine, D. M., & Krehbiel, T. C. (2012).</strong> <em>Estadística para administración</em> (12.ª ed.). Pearson Educación.</li>
+                            <li><strong>Levin, R. I., & Rubin, D. S. (2010).</strong> <em>Estadística para administración y economía</em> (11.ª ed.). Pearson Educación.</li>
+                            <li><strong>Lind, D. A., Marchal, W. G., & Wathen, S. A. (2019).</strong> <em>Estadística aplicada a los negocios y la economía</em> (17.ª ed.). McGraw-Hill.</li>
+                            <li><strong>Moore, D. S., McCabe, G. P., & Craig, B. A. (2014).</strong> <em>Introducción a la práctica de la estadística</em> (8.ª ed.). Editorial Reverté.</li>
+                            <li><strong>Pagano, R. R. (2011).</strong> <em>Estadística para las ciencias del comportamiento</em> (9.ª ed.). Cengage Learning.</li>
+                            <li><strong>Probabilidad y Estadística Aplicada. (s.f.).</strong> En <em>Enciclopedia de la Investigación Cuantitativa</em>.</li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>Juego Educativo de Crucigrama Estadístico &bull; Desarrollado para el estudio de Estadística Descriptiva e Inferencial.</p>
+        </footer>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="victory-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="trophy-icon">
+                    <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                        <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>
+                    </svg>
+                </div>
+                <h2 id="modal-title">¡Excelente Trabajo Estadístico!</h2>
+                <p class="modal-subtitle">Has completado exitosamente todos los conceptos del crucigrama.</p>
+            </div>
+            
+            <div class="modal-stats-grid">
+                <div class="m-stat-box">
+                    <span class="m-stat-val" id="m-stat-time">00:00</span>
+                    <span class="m-stat-lbl">Tiempo Total</span>
+                </div>
+                <div class="m-stat-box">
+                    <span class="m-stat-val" id="m-stat-score">100 pts</span>
+                    <span class="m-stat-lbl">Puntuación Final</span>
+                </div>
+                <div class="m-stat-box">
+                    <span class="m-stat-val" id="m-stat-hints">0</span>
+                    <span class="m-stat-lbl">Pistas Usadas</span>
+                </div>
+                <div class="m-stat-box">
+                    <span class="m-stat-val" id="m-stat-acc">100%</span>
+                    <span class="m-stat-lbl">Precisión</span>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btn-modal-restart" class="btn btn-primary btn-lg">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Jugar Nuevamente
+                </button>
+                <button id="btn-modal-close" class="btn btn-secondary btn-lg">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas for Confetti particle animation -->
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
